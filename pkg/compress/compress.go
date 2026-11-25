@@ -123,6 +123,9 @@ func (l LZ4) CompressBound(size int) int { return lz4.CompressBound(size) }
 
 // Compress using LZ4 algorithm
 func (l LZ4) Compress(dst, src []byte) (int, error) {
+	if n, ok := qatLZ4Compress(dst, src); ok {
+		return n, nil
+	}
 	return lz4.CompressDefault(src, dst)
 }
 
